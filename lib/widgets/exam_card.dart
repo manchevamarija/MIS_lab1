@@ -11,9 +11,10 @@ class ExamCard extends StatelessWidget {
     final date = exam.dateTime;
     final hour = date.hour.toString().padLeft(2, '0');
     final minute = date.minute.toString().padLeft(2, '0');
+    final bool isPast = date.isBefore(DateTime.now());
 
     return Card(
-      color: Colors.white,
+      color: isPast ? Colors.grey[300] : Colors.white,
       elevation: 1,
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
       child: Padding(
@@ -23,10 +24,10 @@ class ExamCard extends StatelessWidget {
           children: [
             Text(
               exam.subject,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.bold,
-                color: Color(0xFF1B2A41),
+                color: isPast ? Colors.grey[600] : const Color(0xFF1B2A41),
               ),
             ),
             const SizedBox(height: 10),

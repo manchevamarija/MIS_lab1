@@ -63,6 +63,10 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   @override
+  void initState() {
+    super.initState();
+    exams.sort((a, b) => a.dateTime.compareTo(b.dateTime));
+  }
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.grey[100],
