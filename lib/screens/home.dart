@@ -54,6 +54,7 @@ final List<Exam> exams = [
     rooms: ['Lab 2', 'Lab 3'],
   ),
 ];
+
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
@@ -67,9 +68,12 @@ class _HomeScreenState extends State<HomeScreen> {
     super.initState();
     exams.sort((a, b) => a.dateTime.compareTo(b.dateTime));
   }
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.grey[100],
+
       appBar: AppBar(
         title: const Text(
           'Распоред за испити - 231286',
@@ -79,12 +83,37 @@ class _HomeScreenState extends State<HomeScreen> {
         foregroundColor: Colors.white,
         centerTitle: true,
       ),
+
       body: ListView.builder(
         padding: const EdgeInsets.symmetric(vertical: 10),
         itemCount: exams.length,
         itemBuilder: (context, index) {
           return ExamCard(exam: exams[index]);
         },
+      ),
+
+      // Footer so vkupniot broj na ispiti
+      bottomNavigationBar: SafeArea(
+        child: Container(
+          color: Colors.grey[100],
+          padding: const EdgeInsets.all(12),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              const Text(
+                'Vkupno ispiti',
+                style: TextStyle(fontSize: 16),
+              ),
+              const SizedBox(width: 8),
+              Badge(
+                label: Text('${exams.length}'),
+                backgroundColor: const Color(0xFF1B2A41),
+                largeSize: 24,
+                padding: const EdgeInsets.symmetric(horizontal: 8),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }
