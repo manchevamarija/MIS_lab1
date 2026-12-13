@@ -1,57 +1,57 @@
-import '../models/exam.dart';
 import 'package:flutter/material.dart';
+import '../models/exam.dart';
 import '../widgets/exam_card.dart';
 
 final List<Exam> exams = [
   Exam(
-    subject: 'Diskretna matematika',
+    subject: 'Дискретна математика',
     dateTime: DateTime(2026, 12, 7, 9, 0),
-    rooms: ['AMF FINKI', 'Lab 1'],
+    rooms: ['АМФ ФИНКИ', 'Лаб 215'],
   ),
   Exam(
-    subject: 'Bazi na podatoci',
+    subject: 'Бази на податоци',
     dateTime: DateTime(2026, 12, 18, 10, 30),
-    rooms: ['Lab 2', 'Lab 3'],
+    rooms: ['Лаб 2', 'Лаб 3'],
   ),
   Exam(
-    subject: 'Kompjuterski mrezhi',
+    subject: 'Компјутерски мрежи',
     dateTime: DateTime(2026, 12, 10, 12, 0),
-    rooms: ['AMF TMF'],
+    rooms: ['АМФ ТМФ'],
   ),
   Exam(
-    subject: 'Operativni sistemi',
+    subject: 'Оперативни системи',
     dateTime: DateTime(2026, 12, 21, 9, 0),
-    rooms: ['Lab 12', 'Lab 13'],
+    rooms: ['Лаб 12', 'Лаб 13'],
   ),
   Exam(
-    subject: 'Veb programiranje',
+    subject: 'Веб програмирање',
     dateTime: DateTime(2027, 1, 15, 14, 0),
-    rooms: ['Lab 1', 'Lab 2'],
+    rooms: ['Лаб 200АБ', 'Лаб 2'],
   ),
   Exam(
-    subject: 'Mobilni informaciski sistemi',
+    subject: 'Мобилни информациски системи',
     dateTime: DateTime(2026, 12, 23, 11, 0),
-    rooms: ['Lab 3'],
+    rooms: ['Лаб 3'],
   ),
   Exam(
-    subject: 'Veshtachka inteligencija',
+    subject: 'Вештачка интелигенција',
     dateTime: DateTime(2027, 1, 12, 13, 30),
-    rooms: ['AMF FINKI'],
+    rooms: ['АМФ ФИНКИ'],
   ),
   Exam(
-    subject: 'Softversko inzhenerstvo',
+    subject: 'Софтверско инженерство',
     dateTime: DateTime(2027, 1, 20, 8, 0),
-    rooms: ['AMF TMF', 'AMF MF'],
+    rooms: ['АМФ ТМФ', 'АМФ МФ'],
   ),
   Exam(
-    subject: 'Mashinsko uchenje',
+    subject: 'Машинско учење',
     dateTime: DateTime(2027, 1, 25, 10, 0),
-    rooms: ['Lab 12'],
+    rooms: ['Лаб 12'],
   ),
   Exam(
-    subject: 'Informaciska bezbednost',
+    subject: 'Информациска безбедност',
     dateTime: DateTime(2027, 1, 22, 12, 0),
-    rooms: ['Lab 2', 'Lab 3'],
+    rooms: ['Лаб 2', 'Лаб 3'],
   ),
 ];
 
@@ -72,18 +72,16 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.grey[100],
-
+      backgroundColor: Colors.grey.shade100,
       appBar: AppBar(
         title: const Text(
           'Распоред за испити - 231286',
           style: TextStyle(fontSize: 19),
         ),
+        centerTitle: true,
         backgroundColor: const Color(0xFF1B2A41),
         foregroundColor: Colors.white,
-        centerTitle: true,
       ),
-
       body: ListView.builder(
         padding: const EdgeInsets.symmetric(vertical: 10),
         itemCount: exams.length,
@@ -91,28 +89,22 @@ class _HomeScreenState extends State<HomeScreen> {
           return ExamCard(exam: exams[index]);
         },
       ),
-
-      // Footer so vkupniot broj na ispiti
-      bottomNavigationBar: SafeArea(
-        child: Container(
-          color: Colors.grey[100],
-          padding: const EdgeInsets.all(12),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              const Text(
-                'Vkupno ispiti',
-                style: TextStyle(fontSize: 16),
-              ),
-              const SizedBox(width: 8),
-              Badge(
-                label: Text('${exams.length}'),
-                backgroundColor: const Color(0xFF1B2A41),
-                largeSize: 24,
-                padding: const EdgeInsets.symmetric(horizontal: 8),
-              ),
-            ],
-          ),
+      bottomNavigationBar: Container(
+        color: Colors.white,
+        padding: const EdgeInsets.fromLTRB(0, 12, 0, 24),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            const Text('Вкупно испити', style: TextStyle(fontSize: 16)),
+            const SizedBox(width: 8),
+            Badge(
+              label: Text('${exams.length}'),
+              backgroundColor: const Color(0xFF1B2A41),
+              largeSize: 26,
+              padding: const EdgeInsets.symmetric(horizontal: 9),
+              textStyle: const TextStyle(fontSize: 13),
+            ),
+          ],
         ),
       ),
     );
