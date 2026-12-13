@@ -1,5 +1,6 @@
 import '../models/exam.dart';
 import 'package:flutter/material.dart';
+import '../widgets/exam_card.dart';
 
 final List<Exam> exams = [
   Exam(
@@ -73,6 +74,13 @@ class _HomeScreenState extends State<HomeScreen> {
         backgroundColor: const Color(0xFF1B2A41),
         foregroundColor: Colors.white,
         centerTitle: true,
+      ),
+      body: ListView.builder(
+        padding: const EdgeInsets.symmetric(vertical: 10),
+        itemCount: exams.length,
+        itemBuilder: (context, index) {
+          return ExamCard(exam: exams[index]);
+        },
       ),
     );
   }
