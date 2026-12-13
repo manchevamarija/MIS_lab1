@@ -1,4 +1,5 @@
 import '../models/exam.dart';
+import 'package:flutter/material.dart';
 
 final List<Exam> exams = [
   Exam(
@@ -42,7 +43,7 @@ final List<Exam> exams = [
     rooms: ['AMF TMF', 'AMF MF'],
   ),
   Exam(
-    subject: 'Mashin­sko uchenje',
+    subject: 'Mashinsko uchenje',
     dateTime: DateTime(2027, 1, 25, 10, 0),
     rooms: ['Lab 12'],
   ),
@@ -52,3 +53,27 @@ final List<Exam> exams = [
     rooms: ['Lab 2', 'Lab 3'],
   ),
 ];
+class HomeScreen extends StatefulWidget {
+  const HomeScreen({super.key});
+
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Colors.grey[100],
+      appBar: AppBar(
+        title: const Text(
+          'Распоред за испити - 231286',
+          style: TextStyle(fontSize: 19),
+        ),
+        backgroundColor: const Color(0xFF1B2A41),
+        foregroundColor: Colors.white,
+        centerTitle: true,
+      ),
+    );
+  }
+}
